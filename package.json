@@ -1,0 +1,17 @@
+{
+  "name": "nacos-buk-evoting",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NACOS BUK E-Voting Platform — secure online elections for NACOS, Bayero University Kano (Faculty of Computing / NACOSIECO)",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix server && npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "seed:admin": "npm run seed:admin --prefix server",
+    "seed:demo": "npm run seed:demo --prefix server",
+    "typecheck": "npm run typecheck --prefix server && npm run build --prefix client"
+  },
+  "license": "MIT"
+}
