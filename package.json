@@ -13,5 +13,8 @@
     "seed:demo": "npm run seed:demo --prefix server",
     "typecheck": "npm run typecheck --prefix server && npm run build --prefix client"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.1.1"
+  }
 }
