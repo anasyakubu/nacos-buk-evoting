@@ -17,6 +17,6 @@ export const validate =
       throw ApiError.badRequest('Validation failed', details);
     }
     // Overwrite with sanitized/parsed data.
-    (req as Record<string, unknown>)[source] = result.data;
+    (req as unknown as Record<string, unknown>)[source] = result.data;
     next();
   };

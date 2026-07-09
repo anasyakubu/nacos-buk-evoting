@@ -6,7 +6,7 @@ export interface ImportRowError {
   reason: string;
 }
 
-export interface ImportHistoryDoc extends Document {
+export interface ImportHistoryDoc extends Omit<Document, 'errors'> {
   _id: Types.ObjectId;
   fileName?: string;
   importedBy: Types.ObjectId;

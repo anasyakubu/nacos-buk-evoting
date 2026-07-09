@@ -23,7 +23,7 @@ export function extractDeptCode(reg: string): string | null {
 export function departmentFromReg(reg: string): string | null {
   const code = extractDeptCode(reg);
   if (!code) return null;
-  const match = FACULTY_DEPARTMENTS.find((d) => d.codes.includes(code));
+  const match = FACULTY_DEPARTMENTS.find((d) => (d.codes as readonly string[]).includes(code));
   return match ? match.name : null;
 }
 

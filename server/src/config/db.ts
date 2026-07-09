@@ -1,9 +1,6 @@
 import mongoose from 'mongoose';
-import dns from 'node:dns';
 import { env } from './env';
 import { logger } from '../utils/logger';
-
-dns.setServers(['1.1.1.1', '1.0.0.1']);
 
 let transactionsSupported = false;
 
@@ -17,28 +14,26 @@ export async function connectDatabase(): Promise<typeof mongoose> {
   mongoose.connection.on('disconnected', () => logger.warn('MongoDB disconnected'));
 
   await mongoose.connect(env.MONGODB_URI, {
-    dbName: 'nacos-buk-election',
-    serverSelectionTimeoutMS: 30000,
-    connectTimeoutMS: 30000,
-    socketTimeoutMS: 45000,
+    serverSelectionTimeoutMS: 10000,
   });
 
+  // Detect replica set / transaction support once, so vote recording can degrade
+  // gracefully on a standalone dev mongod while still being safe in production.
   try {
     const admin = mongoose.connection.db!.admin();
     const status = await admin.command({ hello: 1 });
-
-    transactionsSupported =
-      Boolean(status.setName) || status.msg === 'isdbgrid';
+    transactionsSupported = Boolean(status.setName) || Boolean(status.msg === 'isdbgrid');
   } catch {
     transactionsSupported = false;
   }
 
-  if (transactionsSupported) {
-    logger.info('MongoDB transactions are available.');
-  } else {
+  if (!transactionsSupported) {
     logger.warn(
-      'MongoDB is not running as a replica set. Multi-document transactions are disabled.',
+      'MongoDB is NOT running as a replica set. Multi-document transactions are disabled. ' +
+        'Vote atomicity will rely on unique indexes only. Use a replica set in production.',
     );
+  } else {
+    logger.info('MongoDB transactions are available.');
   }
 
   return mongoose;
