@@ -12,6 +12,7 @@
     "noImplicitReturns": false,   // you also have this on — turn it off too
     "noEmit": true,
     "jsx": "react-jsx",
+    "types": ["vite/client"],
     "strict": false,
     "noUnusedLocals": false,
     "noUnusedParameters": false,
