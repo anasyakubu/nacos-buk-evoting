@@ -76,7 +76,13 @@ export async function uploadCandidateImage(
       }),
     );
     // Bucket is expected to be private; serve via presigned URL on read.
-    const imageUrl = await getPresignedGetUrl(key);
+    // const imageUrl = await getPresignedGetUrl(key);
+
+    // if bucket is expected to be public
+    const imageUrl =
+      `https://${env.AWS_S3_BUCKET_NAME}.s3.${env.AWS_REGION}.amazonaws.com/${key}`;
+
+
     return { imageUrl, s3Key: key };
   }
 
