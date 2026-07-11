@@ -77,3 +77,29 @@ export const api = {
 };
 
 export { API_BASE };
+
+/**
+ * Build a human-readable message from an error, including per-field
+ * validation details the backend attaches (so "Validation failed" becomes
+ * "Validation failed: positionId: Invalid id").
+ */
+export function apiErrorMessage(err: unknown, fallback = 'Something went wrong'): string {
+  if (err instanceof ApiError) {
+    const d = err.details;
+    if (Array.isArray(d) && d.length > 0) {
+      const parts = d
+        .map((it) => {
+          if (typeof it === 'string') return it;
+          if (it && typeof it === 'object') {
+            const o = it as { field?: string; message?: string };
+            return o.field ? `${o.field}: ${o.message ?? ''}` : o.message;
+          }
+          return undefined;
+        })
+        .filter(Boolean);
+      if (parts.length) return `${err.message}: ${parts.join('; ')}`;
+    }
+    return err.message;
+  }
+  return err instanceof Error ? err.message : fallback;
+}

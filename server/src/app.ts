@@ -1,3 +1,5 @@
+// Must be first: sets global Mongoose JSON serialization before any model compiles.
+import './config/serialization';
 import express, { Application } from 'express';
 import helmet from 'helmet';
 import cors from 'cors';

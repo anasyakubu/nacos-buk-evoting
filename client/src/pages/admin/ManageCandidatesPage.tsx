@@ -23,7 +23,7 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 import { Modal, ConfirmDialog } from '@/components/ui/Modal';
 import { ImageUploader } from '@/components/ImageUploader';
 import { CANDIDATE_STATUS_META, initials, positionId } from '@/lib/utils';
-import { ApiError } from '@/lib/api';
+import { ApiError, apiErrorMessage } from '@/lib/api';
 import type { Candidate, CandidateStatus, Position } from '@/types';
 
 const schema = z.object({
@@ -360,7 +360,7 @@ function CandidateFormModal({
       toast.success(isEdit ? 'Candidate updated.' : 'Candidate added.');
       if (isEdit) onSaved();
     },
-    onError: (e) => toast.error(e instanceof ApiError ? e.message : 'Save failed'),
+    onError: (e) => toast.error(apiErrorMessage(e, 'Save failed')),
   });
 
   const upload = useMutation({

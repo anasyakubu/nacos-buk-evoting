@@ -100,12 +100,13 @@ function Step({ n, label, active, done }: { n: number; label: string; active: bo
   return (
     <li className="flex items-center gap-2">
       <span
-        className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] ${done
-          ? 'bg-green-600 text-white'
-          : active
-            ? 'bg-green-700 text-white'
-            : 'bg-charcoal-200 text-charcoal-600'
-          }`}
+        className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] ${
+          done
+            ? 'bg-green-600 text-white'
+            : active
+              ? 'bg-green-700 text-white'
+              : 'bg-charcoal-200 text-charcoal-600'
+        }`}
       >
         {done ? <CheckCircle2 size={14} /> : n}
       </span>
