@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { PublicLayout } from '@/layouts/PublicLayout';
 import { AdminLayout } from '@/layouts/AdminLayout';
 import { StudentRoute, AdminRoute, RoleRoute } from '@/routes/guards';
+import { Analytics } from '@vercel/analytics/react';
 
 // Public pages
 import { HomePage } from '@/pages/public/HomePage';
@@ -32,6 +33,7 @@ import { SettingsPage } from '@/pages/admin/SettingsPage';
 export function App() {
   return (
     <Routes>
+      <Analytics />
       {/* Public + student area */}
       <Route element={<PublicLayout />}>
         <Route path="/" element={<HomePage />} />
