@@ -15,6 +15,7 @@ import { ElectionCard } from '@/components/ElectionCard';
 import { SkeletonCard } from '@/components/ui/Skeleton';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { BrandMark } from '@/components/Brand';
+import Logo from "@/assets/nacos-logo.png"
 
 export function HomePage() {
   const { data, isLoading } = useQuery({
@@ -31,7 +32,8 @@ export function HomePage() {
         <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
           <div className="flex items-center gap-2 text-green-200">
             <div className="rounded-md bg-white p-1">
-              <BrandMark size={28} />
+              {/* <BrandMark size={28} /> */}
+              <img src={Logo} alt='NACOS BUK' className='w-16' />
             </div>
             <span className="text-sm font-medium">NACOSIECO · Independent Electoral Committee</span>
           </div>

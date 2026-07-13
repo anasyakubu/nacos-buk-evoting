@@ -12,6 +12,7 @@ import {
 import { BrandMark } from '@/components/Brand';
 import { useAuth } from '@/store/AuthContext';
 import { cn } from '@/lib/utils';
+import Logo from "@/assets/nacos-logo.png"
 
 const nav = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -48,7 +49,8 @@ export function AdminSidebar({ open, onClose }: { open: boolean; onClose: () => 
         <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
           <div className="flex items-center gap-2.5">
             <div className="rounded-md bg-white p-1">
-              <BrandMark size={26} />
+              {/* <BrandMark size={26} /> */}
+              <img src={Logo} alt='NACOS BUK' className='w-16' />
             </div>
             <div className="leading-tight">
               <p className="font-display text-sm font-bold text-white">NACOSIECO</p>

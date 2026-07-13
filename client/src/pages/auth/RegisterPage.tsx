@@ -18,6 +18,7 @@ import { useAuth } from '@/store/AuthContext';
 import { useToast } from '@/store/ToastContext';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { BrandWordmark } from '@/components/Brand';
+import Logo from "@/assets/nacos-logo.png"
 
 const verifySchema = z.object({
   registrationNumber: z.string().min(4, 'Enter your registration number'),
@@ -55,7 +56,8 @@ export function RegisterPage() {
     <div className="mx-auto max-w-md px-4 py-12">
       <div className="text-center">
         <div className="flex justify-center">
-          <BrandWordmark size={44} />
+          {/* <BrandWordmark size={44} /> */}
+          <img src={Logo} alt='NACOS BUK' className='w-16' />
         </div>
         <h1 className="mt-6 font-display text-2xl font-bold text-charcoal-900">Register to vote</h1>
         <p className="mt-1 text-sm text-charcoal-500">
@@ -100,13 +102,12 @@ function Step({ n, label, active, done }: { n: number; label: string; active: bo
   return (
     <li className="flex items-center gap-2">
       <span
-        className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] ${
-          done
-            ? 'bg-green-600 text-white'
-            : active
-              ? 'bg-green-700 text-white'
-              : 'bg-charcoal-200 text-charcoal-600'
-        }`}
+        className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] ${done
+          ? 'bg-green-600 text-white'
+          : active
+            ? 'bg-green-700 text-white'
+            : 'bg-charcoal-200 text-charcoal-600'
+          }`}
       >
         {done ? <CheckCircle2 size={14} /> : n}
       </span>

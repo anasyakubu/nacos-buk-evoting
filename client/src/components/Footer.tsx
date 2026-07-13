@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Lock } from 'lucide-react';
 import { BrandMark } from './Brand';
+import Logo from "@/assets/nacos-logo.png"
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -10,7 +11,8 @@ export function Footer() {
         <div className="grid gap-8 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-2.5">
-              <BrandMark size={36} />
+              {/* <BrandMark size={36} /> */}
+              <img src={Logo} alt='NACOS BUK' className='w-16' />
               <div className="leading-tight">
                 <p className="font-display font-bold text-charcoal-900">NACOS BUK</p>
                 <p className="text-xs text-charcoal-500">E-Voting Platform</p>
@@ -46,7 +48,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-charcoal-100 pt-6 text-xs text-charcoal-400 sm:flex-row">
-          <p>© {year} NACOSIECO — Independent Electoral Committee of NACOS BUK.</p>
+          <p>© {year} NACOSIECO — <Link className='font-bold text-black' to={"https://anasyakubu.netlify.app"}>Build by Anas Yakubu</Link>.</p>
           <Link to="/admin/login" className="hover:text-charcoal-700">Committee sign in</Link>
         </div>
       </div>

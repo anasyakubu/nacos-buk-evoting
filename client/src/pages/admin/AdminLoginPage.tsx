@@ -9,6 +9,7 @@ import { useAuth } from '@/store/AuthContext';
 import { useToast } from '@/store/ToastContext';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { BrandMark } from '@/components/Brand';
+import Logo from "@/assets/nacos-logo.png"
 
 const schema = z.object({
   username: z.string().min(3, 'Enter your username'),
@@ -55,7 +56,8 @@ export function AdminLoginPage() {
       <div className="w-full max-w-md">
         <div className="text-center">
           <div className="inline-flex rounded-xl bg-white p-2.5">
-            <BrandMark size={40} />
+            {/* <BrandMark size={40} /> */}
+            <img src={Logo} alt='NACOS BUK' className='w-16' />
           </div>
           <h1 className="mt-5 font-display text-2xl font-bold text-white">NACOSIECO Portal</h1>
           <p className="mt-1 text-sm text-green-200">

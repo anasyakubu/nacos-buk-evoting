@@ -9,6 +9,7 @@ import { useAuth } from '@/store/AuthContext';
 import { useToast } from '@/store/ToastContext';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { BrandWordmark } from '@/components/Brand';
+import Logo from "@/assets/nacos-logo.png"
 
 const schema = z.object({
   identifier: z.string().min(3, 'Enter your registration number or email'),
@@ -50,7 +51,8 @@ export function LoginPage() {
     <div className="mx-auto max-w-md px-4 py-12">
       <div className="text-center">
         <div className="flex justify-center">
-          <BrandWordmark size={44} />
+          {/* <BrandWordmark size={44} /> */}
+          <img src={Logo} alt='NACOS BUK' className='w-16' />
         </div>
         <h1 className="mt-6 font-display text-2xl font-bold text-charcoal-900">Voter sign in</h1>
         <p className="mt-1 text-sm text-charcoal-500">Access your ballot and voting history.</p>

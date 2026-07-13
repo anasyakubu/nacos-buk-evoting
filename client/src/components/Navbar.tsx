@@ -5,6 +5,7 @@ import { BrandWordmark } from './Brand';
 import { useAuth } from '@/store/AuthContext';
 import { useToast } from '@/store/ToastContext';
 import { cn } from '@/lib/utils';
+import Logo from "@/assets/nacos-logo.png"
 
 const links = [
   { to: '/', label: 'Home', end: true },
@@ -34,7 +35,8 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-charcoal-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link to="/" aria-label="NACOS BUK home">
-          <BrandWordmark size={38} />
+          {/* <BrandWordmark size={38} /> */}
+          <img src={Logo} alt='NACOS BUK' className='w-16' />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
