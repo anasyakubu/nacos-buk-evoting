@@ -1,4 +1,3 @@
-import { GraduationCap, Building2 } from 'lucide-react';
 import { initials } from '@/lib/utils';
 
 interface CandidateCardProps {
@@ -21,36 +20,35 @@ export function CandidateCard({
   footer,
 }: CandidateCardProps) {
   return (
-    <article className="card overflow-hidden">
-      <div className="aspect-[4/3] w-full bg-charcoal-100">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-charcoal-200 bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-elevated">
+      <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-green-50">
         {imageUrl ? (
-          <img src={imageUrl} alt={fullName} className="h-full w-full object-cover" loading="lazy" />
+          <img
+            src={imageUrl}
+            alt={fullName}
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+            loading="lazy"
+          />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-green-600/95">
-            <span className="font-display text-4xl font-bold text-white">{initials(fullName)}</span>
-          </div>
+          <>
+            <div className="hatch absolute inset-0" aria-hidden="true" />
+            <span className="display absolute bottom-3 left-4 text-7xl text-green-700" aria-hidden="true">
+              {initials(fullName)}
+            </span>
+          </>
         )}
       </div>
-      <div className="p-4">
-        <h4 className="font-display text-base font-semibold text-charcoal-900">{fullName}</h4>
+      <div className="flex flex-1 flex-col p-5">
+        <h4 className="text-lg font-semibold leading-snug text-charcoal-900">{fullName}</h4>
+        <p className="mb-4 mt-1 text-sm text-charcoal-500">
+          {[department, level].filter(Boolean).join(', ')}
+        </p>
         {campaignSlogan && (
-          <p className="mt-0.5 text-sm italic text-gold-700">“{campaignSlogan}”</p>
+          <p className="-mt-2 mb-5 text-sm italic text-ink-600">“{campaignSlogan}”</p>
         )}
-        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-charcoal-500">
-          {department && (
-            <span className="inline-flex items-center gap-1">
-              <Building2 size={13} /> {department}
-            </span>
-          )}
-          {level && (
-            <span className="inline-flex items-center gap-1">
-              <GraduationCap size={13} /> {level}
-            </span>
-          )}
-        </div>
         {onViewProfile && (
-          <button onClick={onViewProfile} className="btn-secondary mt-4 w-full py-2">
-            View profile
+          <button onClick={onViewProfile} className="btn-secondary mt-auto w-full">
+            Read manifesto
           </button>
         )}
         {footer}

@@ -8,7 +8,6 @@ import {
   Lock,
   Vote,
   Clock,
-  CheckCircle2,
 } from 'lucide-react';
 import { voteApi, qk } from '@/services/queries';
 import { ApiError } from '@/lib/api';
@@ -23,6 +22,8 @@ import {
   VoteReceiptCard,
 } from '@/components/Voting';
 import { initials } from '@/lib/utils';
+import { PageHeader } from '@/components/PageHeader';
+import { Thumbprint } from '@/components/Thumbprint';
 import type { BallotPosition } from '@/types';
 
 type Phase = 'vote' | 'review';
@@ -176,160 +177,184 @@ export function VotingPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8">
-      <Link
-        to={`/elections/${slug}`}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-500 hover:text-charcoal-800"
-      >
-        <ArrowLeft size={16} /> {data.election.title}
-      </Link>
+    <div>
+      <PageHeader
+        back={{ to: `/elections/${slug}`, label: data.election.title }}
+        title={phase === 'vote' ? 'Mark your ballot' : 'Check your ballot'}
+        intro={
+          phase === 'vote'
+            ? 'Tap a candidate to put your thumbprint in their box. Tap again to remove it.'
+            : 'This is exactly what will be submitted. Once you submit, it cannot be changed.'
+        }
+        aside={<CountdownTimer target={data.election.endDateTime} label="Voting closes in" />}
+      />
 
-      <div className="mt-4 flex flex-col gap-4 border-b border-charcoal-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="font-display text-2xl font-bold text-charcoal-900">
-            {phase === 'vote' ? 'Cast your vote' : 'Review your ballot'}
-          </h1>
-          <p className="mt-1 text-sm text-charcoal-500">
-            {phase === 'vote'
-              ? 'Select one candidate for each position.'
-              : 'Confirm your selections before submitting.'}
-          </p>
-        </div>
-        <CountdownTimer target={data.election.endDateTime} label="Closes in" />
-      </div>
-
-      {data.election.instructions && phase === 'vote' && (
-        <div className="mt-6 flex gap-3 rounded-lg border border-green-600/20 bg-green-50 p-4">
-          <Info size={18} className="mt-0.5 shrink-0 text-green-700" />
-          <p className="whitespace-pre-line text-sm text-green-800">
-            {data.election.instructions}
-          </p>
-        </div>
-      )}
-
-      <div className="mt-6">
-        <VotingProgress positions={positions} selections={selections} />
-      </div>
-
-      {phase === 'vote' ? (
-        <>
-          <div className="mt-6 space-y-8">
-            {positions.map((p, idx) => (
-              <fieldset key={p.position.id}>
-                <legend className="flex w-full items-baseline justify-between border-b border-charcoal-200 pb-2">
-                  <span className="font-display text-lg font-semibold text-charcoal-900">
-                    {idx + 1}. {p.position.title}
-                  </span>
-                  {p.position.maxVotesPerVoter > 1 && (
-                    <span className="text-xs text-charcoal-400">
-                      Choose up to {p.position.maxVotesPerVoter}
-                    </span>
-                  )}
-                </legend>
-                {p.position.description && (
-                  <p className="mt-2 text-sm text-charcoal-500">{p.position.description}</p>
-                )}
-
-                {p.candidates.length === 0 ? (
-                  <p className="mt-4 text-sm text-charcoal-400">No candidates for this position.</p>
-                ) : (
-                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    {p.candidates.map((c) => {
-                      const checked = (selections[p.position.id] ?? []).includes(c.id);
-                      return (
-                        <label
-                          key={c.id}
-                          className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition-colors ${
-                            checked
-                              ? 'border-green-600 bg-green-50 ring-1 ring-green-600'
-                              : 'border-charcoal-200 bg-white hover:border-charcoal-300'
-                          }`}
-                        >
-                          <input
-                            type={p.position.maxVotesPerVoter > 1 ? 'checkbox' : 'radio'}
-                            name={p.position.id}
-                            className="sr-only"
-                            checked={checked}
-                            onChange={() =>
-                              select(p.position.id, c.id, p.position.maxVotesPerVoter)
-                            }
-                          />
-                          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-green-600">
-                            {c.imageUrl ? (
-                              <img src={c.imageUrl} alt="" className="h-full w-full object-cover" />
-                            ) : (
-                              <div className="flex h-full w-full items-center justify-center text-sm font-semibold text-white">
-                                {initials(c.fullName)}
-                              </div>
-                            )}
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <p className="font-medium text-charcoal-900">{c.fullName}</p>
-                            {c.campaignSlogan && (
-                              <p className="truncate text-xs italic text-gold-700">
-                                “{c.campaignSlogan}”
-                              </p>
-                            )}
-                            {c.department && (
-                              <p className="truncate text-xs text-charcoal-400">{c.department}</p>
-                            )}
-                          </div>
-                          <span
-                            className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                              checked ? 'border-green-600 bg-green-600' : 'border-charcoal-300'
-                            }`}
-                          >
-                            {checked && <CheckCircle2 size={14} className="text-white" />}
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                )}
-              </fieldset>
-            ))}
+      {/* Sticky progress */}
+      <div className="sticky top-[72px] z-30 border-b border-charcoal-200 bg-white/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-4xl items-center gap-4 px-4 py-3">
+          <div className="flex-1">
+            <VotingProgress positions={positions} selections={selections} />
           </div>
-
-          <div className="mt-8 flex items-center justify-between border-t border-charcoal-200 pt-6">
-            <p className="text-sm text-charcoal-500">
-              {selectedCount} of {positions.length} positions selected
-            </p>
-            <button className="btn-primary" onClick={() => setPhase('review')}>
-              Review ballot <ArrowRight size={18} />
+          {phase === 'vote' ? (
+            <button className="btn-dark shrink-0" onClick={() => setPhase('review')}>
+              Review ballot <ArrowRight size={16} />
             </button>
+          ) : (
+            <button
+              className="btn-ink shrink-0"
+              onClick={() => setConfirmOpen(true)}
+              disabled={selectedCount === 0}
+            >
+              <Vote size={16} /> Submit vote
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-4xl px-4 py-10">
+        {data.election.instructions && phase === 'vote' && (
+          <div className="mb-10 flex gap-4 rounded-2xl border border-green-600/25 bg-green-50 p-5">
+            <Info size={20} className="mt-0.5 shrink-0 text-green-700" />
+            <p className="whitespace-pre-line text-sm leading-relaxed text-green-800">
+              {data.election.instructions}
+            </p>
           </div>
-        </>
-      ) : (
-        <>
-          <div className="mt-6">
+        )}
+
+        {phase === 'vote' ? (
+          <>
+            <div className="space-y-12">
+              {positions.map((p, idx) => {
+                const multi = p.position.maxVotesPerVoter > 1;
+                return (
+                  <fieldset
+                    key={p.position.id}
+                    className="paper-grain rounded-3xl border border-charcoal-200 bg-white shadow-card"
+                  >
+                    <legend className="sr-only">{p.position.title}</legend>
+                    <div className="flex items-baseline justify-between gap-4 border-b-2 border-dashed border-charcoal-200 px-6 py-5">
+                      <div>
+                        <p className="text-sm text-charcoal-500">
+                          Office {idx + 1} of {positions.length}
+                        </p>
+                        <h2 className="display-md mt-1 text-2xl text-charcoal-900">
+                          {p.position.title}
+                        </h2>
+                      </div>
+                      <span className="shrink-0 text-sm text-charcoal-500">
+                        {multi ? `Choose up to ${p.position.maxVotesPerVoter}` : 'Choose one'}
+                      </span>
+                    </div>
+                    {p.position.description && (
+                      <p className="px-6 pt-4 text-sm text-charcoal-600">{p.position.description}</p>
+                    )}
+
+                    {p.candidates.length === 0 ? (
+                      <p className="px-6 py-8 text-sm text-charcoal-500">
+                        No candidates are contesting this office.
+                      </p>
+                    ) : (
+                      <div className="divide-y divide-charcoal-200 px-6">
+                        {p.candidates.map((c) => {
+                          const checked = (selections[p.position.id] ?? []).includes(c.id);
+                          return (
+                            <label
+                              key={c.id}
+                              className="group flex cursor-pointer items-center gap-4 py-4 focus-within:outline-none"
+                            >
+                              <input
+                                type={multi ? 'checkbox' : 'radio'}
+                                name={p.position.id}
+                                className="peer sr-only"
+                                checked={checked}
+                                onChange={() =>
+                                  select(p.position.id, c.id, p.position.maxVotesPerVoter)
+                                }
+                              />
+                              <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-green-50" aria-hidden="true">
+                                {c.imageUrl ? (
+                                  <img src={c.imageUrl} alt="" className="h-full w-full object-cover" />
+                                ) : (
+                                  <div className="display-md flex h-full w-full items-center justify-center text-lg text-green-700">
+                                    {initials(c.fullName)}
+                                  </div>
+                                )}
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <p className="text-lg font-semibold text-charcoal-900">{c.fullName}</p>
+                                <p className="truncate text-sm text-charcoal-500">
+                                  {[c.department, c.level].filter(Boolean).join(', ')}
+                                </p>
+                                {c.campaignSlogan && (
+                                  <p className="truncate text-sm italic text-ink-600">
+                                    “{c.campaignSlogan}”
+                                  </p>
+                                )}
+                              </div>
+                              <span
+                                className={`relative flex h-16 w-16 shrink-0 items-center justify-center border-2 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-ink-500 peer-focus-visible:ring-offset-2 ${
+                                  checked
+                                    ? 'border-ink-600 bg-ink-50'
+                                    : 'border-charcoal-300 group-hover:border-charcoal-900'
+                                }`}
+                                aria-hidden="true"
+                              >
+                                {checked && (
+                                  <span className="relative">
+                                    <span className="ink-bloom absolute inset-0 -m-3 rounded-full bg-ink-500/40" />
+                                    <Thumbprint size={42} animate className="relative text-ink-600" />
+                                  </span>
+                                )}
+                              </span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </fieldset>
+                );
+              })}
+            </div>
+
+            <div className="mt-10 flex items-center justify-between gap-4 border-t border-charcoal-200 pt-6">
+              <p className="text-sm text-charcoal-600">
+                {selectedCount} of {positions.length} offices marked
+              </p>
+              <button className="btn-dark" onClick={() => setPhase('review')}>
+                Review ballot <ArrowRight size={16} />
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
             <BallotReview
               positions={positions}
               selections={selections}
               onEdit={() => setPhase('vote')}
             />
-          </div>
 
-          {selectedCount < positions.length && (
-            <p className="mt-4 rounded-md border border-gold-500/30 bg-gold-50 px-4 py-3 text-sm text-gold-800">
-              You have left {positions.length - selectedCount} position(s) blank. You can go back to
-              make a selection, or submit and abstain on those positions.
-            </p>
-          )}
+            {selectedCount < positions.length && (
+              <p className="mt-6 rounded-2xl border border-gold-400/50 bg-gold-50 px-5 py-4 text-sm text-gold-900">
+                {positions.length - selectedCount} office(s) are blank. Go back to mark them, or
+                submit and abstain on those offices.
+              </p>
+            )}
 
-          <div className="mt-8 flex items-center justify-between border-t border-charcoal-200 pt-6">
-            <button className="btn-secondary" onClick={() => setPhase('vote')}>
-              <ArrowLeft size={18} /> Back to ballot
-            </button>
-            <button
-              className="btn-primary"
-              onClick={() => setConfirmOpen(true)}
-              disabled={selectedCount === 0}
-            >
-              <Vote size={18} /> Submit vote
-            </button>
-          </div>
-        </>
-      )}
+            <div className="mt-10 flex items-center justify-between gap-4 border-t border-charcoal-200 pt-6">
+              <button className="btn-secondary" onClick={() => setPhase('vote')}>
+                <ArrowLeft size={16} /> Back to ballot
+              </button>
+              <button
+                className="btn-ink px-6 py-3"
+                onClick={() => setConfirmOpen(true)}
+                disabled={selectedCount === 0}
+              >
+                <Vote size={18} /> Submit vote
+              </button>
+            </div>
+          </>
+        )}
+      </div>
 
       <VoteConfirmationModal
         open={confirmOpen}

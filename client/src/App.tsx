@@ -11,6 +11,7 @@ import { ElectionDetailsPage } from '@/pages/public/ElectionDetailsPage';
 import { CandidateProfilePage } from '@/pages/public/CandidateProfilePage';
 import { ResultsPage } from '@/pages/public/ResultsPage';
 import { GuidelinesPage } from '@/pages/public/GuidelinesPage';
+import { CommitteePage } from '@/pages/public/CommitteePage';
 import { RegisterPage } from '@/pages/auth/RegisterPage';
 import { LoginPage } from '@/pages/auth/LoginPage';
 import { VotingPage } from '@/pages/vote/VotingPage';
@@ -45,6 +46,7 @@ export function App() {
           />
           <Route path="/elections/:slug/results" element={<ResultsPage />} />
           <Route path="/guidelines" element={<GuidelinesPage />} />
+          <Route path="/committee" element={<CommitteePage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route

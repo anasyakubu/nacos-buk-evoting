@@ -5,7 +5,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
-  ArrowLeft,
   Plus,
   Users,
   Check,
@@ -110,17 +109,10 @@ export function ManageCandidatesPage() {
 
   return (
     <div>
-      <Link
-        to="/admin/elections"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-500 hover:text-charcoal-800"
-      >
-        <ArrowLeft size={16} /> Elections
-      </Link>
-
       <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h2 className="font-display text-2xl font-bold text-charcoal-900">Candidates</h2>
-          <p className="mt-1 text-sm text-charcoal-500">{election?.election.title}</p>
+          <h2 className="display text-[2.5rem] leading-none text-charcoal-900">Candidates</h2>
+          <p className="mt-3 text-charcoal-600">{election?.election.title}</p>
         </div>
         <button
           className="btn-primary"
@@ -154,9 +146,9 @@ export function ManageCandidatesPage() {
               <button
                 key={f.key}
                 onClick={() => setFilter(f.key)}
-                className={`rounded-full px-3 py-1.5 text-sm font-medium ${
+                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
                   filter === f.key
-                    ? 'bg-green-700 text-white'
+                    ? 'bg-green-950 text-white'
                     : 'border border-charcoal-200 bg-white text-charcoal-600 hover:bg-charcoal-50'
                 }`}
               >
@@ -172,14 +164,14 @@ export function ManageCandidatesPage() {
               grouped.map(({ position, items }) => (
                 <section key={position.id}>
                   <div className="flex items-baseline justify-between border-b border-charcoal-200 pb-2">
-                    <h3 className="font-display text-lg font-semibold text-charcoal-900">
+                    <h3 className="display-md text-xl text-charcoal-900">
                       {position.title}
                     </h3>
                     <span className="text-sm text-charcoal-400">{items.length} candidates</span>
                   </div>
 
                   {items.length === 0 ? (
-                    <p className="mt-3 rounded-md border border-dashed border-charcoal-300 bg-white px-4 py-5 text-center text-sm text-charcoal-400">
+                    <p className="mt-3 rounded-xl border border-dashed border-charcoal-300 bg-white px-4 py-5 text-center text-sm text-charcoal-400">
                       No candidates for this position{filter ? ` (${filter})` : ''}.
                     </p>
                   ) : (
@@ -255,13 +247,13 @@ function CandidateRow({
 }) {
   const meta = CANDIDATE_STATUS_META[candidate.status as CandidateStatus];
   return (
-    <div className="card flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="card flex flex-col gap-3 p-4 transition-colors hover:border-charcoal-400 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-3">
-        <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full bg-green-600">
+        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-green-50">
           {candidate.imageUrl ? (
             <img src={candidate.imageUrl} alt="" className="h-full w-full object-cover" />
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-white">
+            <div className="display-md flex h-full w-full items-center justify-center text-sm text-green-700">
               {initials(candidate.fullName)}
             </div>
           )}
@@ -435,7 +427,7 @@ function CandidateFormModal({
         </div>
 
         {savedCandidate ? (
-          <div className="rounded-md border border-charcoal-200 bg-charcoal-50 p-4">
+          <div className="rounded-xl border border-charcoal-200 bg-charcoal-50 p-4">
             <p className="mb-2 text-sm font-medium text-charcoal-700">Candidate photo</p>
             <ImageUploader
               currentUrl={savedCandidate.imageUrl}
@@ -444,7 +436,7 @@ function CandidateFormModal({
             />
           </div>
         ) : (
-          <p className="rounded-md border border-charcoal-200 bg-charcoal-50 p-3 text-xs text-charcoal-500">
+          <p className="rounded-xl border border-charcoal-200 bg-charcoal-50 p-3 text-xs text-charcoal-500">
             Save the candidate first, then you can upload a photo.
           </p>
         )}

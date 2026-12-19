@@ -78,8 +78,8 @@ export function StudentImportPage() {
   return (
     <div>
       <div>
-        <h2 className="font-display text-2xl font-bold text-charcoal-900">Student import</h2>
-        <p className="mt-1 text-sm text-charcoal-500">
+        <h2 className="display text-[2.5rem] leading-none text-charcoal-900">Student import</h2>
+        <p className="mt-3 text-charcoal-600">
           Import the Faculty of Computing student register from a CSV file. Only imported students
           may register and vote.
         </p>
@@ -108,7 +108,7 @@ export function StudentImportPage() {
               type="button"
               onClick={() => inputRef.current?.click()}
               disabled={previewMut.isPending}
-              className="flex w-full flex-col items-center justify-center rounded-lg border-2 border-dashed border-charcoal-300 bg-charcoal-50 px-6 py-12 text-center transition-colors hover:border-green-500 hover:bg-green-50"
+              className="flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-charcoal-300 bg-charcoal-50 px-6 py-12 text-center transition-colors hover:border-green-500 hover:bg-green-50"
             >
               {previewMut.isPending ? (
                 <Loader2 size={36} className="animate-spin text-green-600" />
@@ -144,12 +144,12 @@ export function StudentImportPage() {
 
             {/* Column mapping */}
             <div className="mt-5">
-              <h3 className="text-sm font-semibold text-charcoal-700">Detected column mapping</h3>
+              <h3 className="text-base font-semibold text-charcoal-900">Detected column mapping</h3>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 {Object.entries(preview.mapping).map(([field, col]) => (
                   <div
                     key={field}
-                    className="flex items-center justify-between rounded-md border border-charcoal-200 bg-charcoal-50 px-3 py-2 text-sm"
+                    className="flex items-center justify-between rounded-xl border border-charcoal-200 bg-charcoal-50 px-3 py-2 text-sm"
                   >
                     <span className="font-medium text-charcoal-700">{field}</span>
                     {col ? (
@@ -169,8 +169,8 @@ export function StudentImportPage() {
             {/* Sample rows */}
             {preview.sampleRows.length > 0 && (
               <div className="mt-5">
-                <h3 className="text-sm font-semibold text-charcoal-700">Sample rows</h3>
-                <div className="mt-2 overflow-x-auto rounded-lg border border-charcoal-200">
+                <h3 className="text-base font-semibold text-charcoal-900">Sample rows</h3>
+                <div className="mt-2 overflow-x-auto rounded-2xl border border-charcoal-200">
                   <table className="w-full text-xs">
                     <thead className="bg-charcoal-50 text-left text-charcoal-500">
                       <tr>
@@ -197,7 +197,7 @@ export function StudentImportPage() {
               </div>
             )}
 
-            <label className="mt-5 flex items-start gap-3 rounded-md border border-green-600/20 bg-green-50 p-3">
+            <label className="mt-5 flex items-start gap-3 rounded-xl border border-green-600/20 bg-green-50 p-3">
               <input
                 type="checkbox"
                 className="mt-0.5 h-4 w-4 rounded border-charcoal-300 text-green-600 focus:ring-green-600"
@@ -240,7 +240,7 @@ export function StudentImportPage() {
                 <CheckCircle2 size={24} className="text-green-700" />
               </div>
               <div>
-                <h3 className="font-display text-lg font-semibold text-charcoal-900">
+                <h3 className="display-md text-xl text-charcoal-900">
                   Import complete
                 </h3>
                 <p className="text-sm text-charcoal-500">
@@ -261,7 +261,7 @@ export function StudentImportPage() {
                 <h4 className="flex items-center gap-1.5 text-sm font-semibold text-gold-700">
                   <AlertTriangle size={15} /> Rows with issues ({outcome.errors.length})
                 </h4>
-                <div className="mt-2 max-h-64 overflow-y-auto rounded-lg border border-charcoal-200">
+                <div className="mt-2 max-h-64 overflow-y-auto rounded-2xl border border-charcoal-200">
                   <table className="w-full text-xs">
                     <thead className="sticky top-0 bg-charcoal-50 text-left text-charcoal-500">
                       <tr>
@@ -297,7 +297,7 @@ export function StudentImportPage() {
 
       {/* History */}
       <div className="mt-10">
-        <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-charcoal-900">
+        <h3 className="flex items-center gap-2 display-md text-xl text-charcoal-900">
           <History size={18} /> Import history
         </h3>
         <div className="mt-3">
@@ -306,9 +306,9 @@ export function StudentImportPage() {
               <Database size={18} className="text-charcoal-400" /> No imports yet.
             </div>
           ) : (
-            <div className="overflow-hidden rounded-lg border border-charcoal-200 bg-white">
+            <div className="overflow-hidden rounded-2xl border border-charcoal-200 bg-white">
               <table className="w-full text-sm">
-                <thead className="border-b border-charcoal-200 bg-charcoal-50 text-left text-xs uppercase tracking-wide text-charcoal-500">
+                <thead className="border-b border-charcoal-200 bg-charcoal-50 text-left text-xs text-charcoal-500">
                   <tr>
                     <th className="px-4 py-3 font-medium">File</th>
                     <th className="px-4 py-3 text-right font-medium">Rows</th>
@@ -351,7 +351,7 @@ function StepPill({ n, label, active, done }: { n: number; label: string; active
     <li className="flex items-center gap-2">
       <span
         className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] ${
-          done ? 'bg-green-600 text-white' : active ? 'bg-green-700 text-white' : 'bg-charcoal-200 text-charcoal-600'
+          done ? 'bg-green-600 text-white' : active ? 'bg-green-950 text-white' : 'bg-charcoal-200 text-charcoal-600'
         }`}
       >
         {done ? <CheckCircle2 size={14} /> : n}
@@ -377,7 +377,7 @@ function OutcomeStat({
         ? 'text-gold-600'
         : 'text-charcoal-800';
   return (
-    <div className="rounded-lg border border-charcoal-200 bg-charcoal-50 p-3 text-center">
+    <div className="rounded-2xl border border-charcoal-200 bg-charcoal-50 p-3 text-center">
       <p className={`font-display text-2xl font-bold tabular-nums ${toneClass}`}>{value}</p>
       <p className="text-xs text-charcoal-500">{label}</p>
     </div>

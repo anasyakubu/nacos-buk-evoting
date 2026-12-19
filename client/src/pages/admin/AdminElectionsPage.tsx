@@ -83,8 +83,8 @@ export function AdminElectionsPage() {
     <div>
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h2 className="font-display text-2xl font-bold text-charcoal-900">Elections</h2>
-          <p className="mt-1 text-sm text-charcoal-500">Create and manage elections and their lifecycle.</p>
+          <h2 className="display text-[2.5rem] leading-none text-charcoal-900">Elections</h2>
+          <p className="mt-3 text-charcoal-600">Create and manage elections and their lifecycle.</p>
         </div>
         <Link to="/admin/elections/create" className="btn-primary">
           <Plus size={18} /> New election
@@ -100,9 +100,9 @@ export function AdminElectionsPage() {
                 setStatus(f.key);
                 setPage(1);
               }}
-              className={`rounded-full px-3 py-1.5 text-sm font-medium ${
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
                 status === f.key
-                  ? 'bg-green-700 text-white'
+                  ? 'bg-green-950 text-white'
                   : 'border border-charcoal-200 bg-white text-charcoal-600 hover:bg-charcoal-50'
               }`}
             >
@@ -126,7 +126,7 @@ export function AdminElectionsPage() {
 
       <div className="mt-6">
         {isLoading ? (
-          <div className="card p-4">
+          <div className="card p-5">
             <SkeletonRows rows={6} />
           </div>
         ) : elections.length === 0 ? (
@@ -217,10 +217,22 @@ function ElectionRow({
   const actions = lifecycleActions(status);
 
   return (
-    <div className="card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="card relative flex flex-col gap-3 p-5 pl-7 transition-colors hover:border-charcoal-400 sm:flex-row sm:items-center sm:justify-between">
+      <span
+        className={`absolute inset-y-4 left-0 w-1.5 rounded-r-full ${
+          status === 'active'
+            ? 'bg-green-600'
+            : status === 'scheduled'
+              ? 'bg-ink-500'
+              : status === 'paused'
+                ? 'bg-gold-400'
+                : 'bg-charcoal-200'
+        }`}
+        aria-hidden="true"
+      />
       <div className="min-w-0">
         <div className="flex items-center gap-2">
-          <h3 className="truncate font-display text-base font-semibold text-charcoal-900">
+          <h3 className="truncate display-md text-lg text-charcoal-900">
             {election.title}
           </h3>
           <StatusBadge label={meta.label} tone={meta.tone} />
@@ -249,7 +261,7 @@ function ElectionRow({
             <MoreVertical size={18} />
           </button>
           {menuOpen && (
-            <div className="absolute right-0 z-10 mt-1 w-48 rounded-md border border-charcoal-200 bg-white py-1 shadow-elevated">
+            <div className="absolute right-0 z-20 mt-2 w-52 animate-slide-up overflow-hidden rounded-2xl border border-charcoal-200 bg-white py-1.5 shadow-elevated">
               {actions.map((a) => (
                 <button
                   key={a.action}

@@ -1,57 +1,99 @@
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Lock } from 'lucide-react';
-import { BrandMark } from './Brand';
-import Logo from "@/assets/nacos-logo.png"
+import { Mail, MapPin } from 'lucide-react';
+import Logo from '@/assets/nacos-logo.png';
+import { CONTACT } from '@/data/committee';
 
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-16 border-t border-charcoal-200 bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-10">
-        <div className="grid gap-8 md:grid-cols-3">
+    <footer className="relative mt-24 overflow-hidden bg-green-950 text-green-100">
+      <div className="flag-stripes h-2 w-full opacity-90" aria-hidden="true" />
+      <div className="mx-auto max-w-7xl px-4 pb-10 pt-14">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
-            <div className="flex items-center gap-2.5">
-              {/* <BrandMark size={36} /> */}
-              <img src={Logo} alt='NACOS BUK' className='w-16' />
+            <div className="flex items-center gap-3">
+              <img src={Logo} alt="NACOS" className="h-14 w-14 rounded-full bg-white p-0.5" />
               <div className="leading-tight">
-                <p className="font-display font-bold text-charcoal-900">NACOS BUK</p>
-                <p className="text-xs text-charcoal-500">E-Voting Platform</p>
+                <p className="display-md text-lg text-white">NACOS BUK</p>
+                <p className="text-sm text-green-200">E-Voting Portal</p>
               </div>
             </div>
-            <p className="mt-3 max-w-xs text-sm text-charcoal-500">
-              The official secure online election portal of the National Association of Computing
-              Students, Bayero University Kano — administered by NACOSIECO.
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-green-200">
+              The official election portal of the National Association of Computing Students,
+              Faculty of Computing, Bayero University Kano. Run by NACOSIECO.
             </p>
           </div>
 
-          <div>
-            <h4 className="text-sm font-semibold text-charcoal-800">Portal</h4>
-            <ul className="mt-3 space-y-2 text-sm text-charcoal-500">
-              <li><Link to="/elections" className="hover:text-charcoal-900">Elections</Link></li>
-              <li><Link to="/guidelines" className="hover:text-charcoal-900">Election guidelines</Link></li>
-              <li><Link to="/register" className="hover:text-charcoal-900">Register to vote</Link></li>
-              <li><Link to="/login" className="hover:text-charcoal-900">Voter sign in</Link></li>
-            </ul>
-          </div>
+          <FooterCol title="Vote">
+            <FooterLink to="/elections">All elections</FooterLink>
+            <FooterLink to="/register">Register to vote</FooterLink>
+            <FooterLink to="/login">Voter sign in</FooterLink>
+          </FooterCol>
 
-          <div>
-            <h4 className="text-sm font-semibold text-charcoal-800">Your vote is protected</h4>
-            <ul className="mt-3 space-y-2 text-sm text-charcoal-500">
-              <li className="flex items-start gap-2">
-                <Lock size={15} className="mt-0.5 text-green-600" /> Ballots are stored separately from your identity.
-              </li>
-              <li className="flex items-start gap-2">
-                <ShieldCheck size={15} className="mt-0.5 text-green-600" /> One secure vote per student, enforced at the database.
-              </li>
-            </ul>
-          </div>
+          <FooterCol title="Learn">
+            <FooterLink to="/guidelines">Election guidelines</FooterLink>
+            <FooterLink to="/guidelines#faq">Common questions</FooterLink>
+            <FooterLink to="/committee">The committee</FooterLink>
+          </FooterCol>
+
+          <FooterCol title="Reach the committee">
+            <li className="flex items-start gap-2">
+              <Mail size={15} className="mt-0.5 shrink-0 text-green-400" />
+              <a href={`mailto:${CONTACT.email}`} className="hover:text-white">
+                {CONTACT.email}
+              </a>
+            </li>
+            <li className="flex items-start gap-2">
+              <MapPin size={15} className="mt-0.5 shrink-0 text-green-400" />
+              <span>{CONTACT.office}</span>
+            </li>
+          </FooterCol>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-charcoal-100 pt-6 text-xs text-charcoal-400 sm:flex-row">
-          <p>© {year} NACOSIECO — <Link className='font-bold text-black' to={"https://anasyakubu.netlify.app"}>Build by Anas Yakubu</Link>.</p>
-          <Link to="/admin/login" className="hover:text-charcoal-700">Committee sign in</Link>
+        <p
+          className="display mt-16 select-none text-[16vw] leading-[0.8] text-white/[0.06] lg:text-[11rem]"
+          aria-hidden="true"
+        >
+          NACOS BUK
+        </p>
+
+        <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-sm text-green-300 sm:flex-row sm:items-center">
+          <p>
+            © {year} NACOSIECO. Built by{' '}
+            <a
+              href="https://anasyakubu.netlify.app"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-white hover:underline"
+            >
+              Anas Yakubu
+            </a>
+            .
+          </p>
+          <Link to="/admin/login" className="hover:text-white">
+            Committee sign in
+          </Link>
         </div>
       </div>
     </footer>
+  );
+}
+
+function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <h4 className="text-sm font-semibold text-white">{title}</h4>
+      <ul className="mt-4 space-y-2.5 text-sm text-green-200">{children}</ul>
+    </div>
+  );
+}
+
+function FooterLink({ to, children }: { to: string; children: React.ReactNode }) {
+  return (
+    <li>
+      <Link to={to} className="transition-colors hover:text-white">
+        {children}
+      </Link>
+    </li>
   );
 }

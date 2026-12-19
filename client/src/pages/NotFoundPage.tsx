@@ -1,19 +1,25 @@
 import { Link } from 'react-router-dom';
-import { Home, SearchX } from 'lucide-react';
 
+/** A spoiled ballot: the box is there, the mark is not. */
 export function NotFoundPage() {
   return (
-    <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 text-center">
-      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-charcoal-100">
-        <SearchX size={30} className="text-charcoal-500" />
-      </div>
-      <h1 className="mt-6 font-display text-3xl font-bold text-charcoal-900">Page not found</h1>
-      <p className="mt-2 text-charcoal-500">
-        The page you are looking for does not exist or may have been moved.
+    <div className="mx-auto flex min-h-[70vh] max-w-3xl flex-col items-start justify-center px-4 py-20">
+      <p className="display fade-up text-[clamp(6rem,22vw,13rem)] leading-none text-green-600">404</p>
+      <h1 className="display-md fade-up mt-4 text-4xl text-charcoal-900" style={{ ['--d' as string]: '100ms' }}>
+        This page is a spoiled ballot
+      </h1>
+      <p className="fade-up mt-4 max-w-lg text-lg text-charcoal-600" style={{ ['--d' as string]: '180ms' }}>
+        The link may be old or mistyped. Elections and results are all reachable from the elections
+        list.
       </p>
-      <Link to="/" className="btn-primary mt-6">
-        <Home size={18} /> Back to home
-      </Link>
+      <div className="fade-up mt-8 flex flex-wrap gap-3" style={{ ['--d' as string]: '260ms' }}>
+        <Link to="/elections" className="btn-dark">
+          Go to elections
+        </Link>
+        <Link to="/" className="btn-secondary">
+          Home
+        </Link>
+      </div>
     </div>
   );
 }

@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
-  ArrowLeft,
   BarChart3,
   Download,
   Send,
@@ -58,17 +57,10 @@ export function AdminResultsPage() {
 
   return (
     <div>
-      <Link
-        to="/admin/elections"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-500 hover:text-charcoal-800"
-      >
-        <ArrowLeft size={16} /> Elections
-      </Link>
-
       <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
-          <h2 className="font-display text-2xl font-bold text-charcoal-900">Results</h2>
-          <p className="mt-1 text-sm text-charcoal-500">{el?.title}</p>
+          <h2 className="display text-[2.5rem] leading-none text-charcoal-900">Results</h2>
+          <p className="mt-3 text-charcoal-600">{el?.title}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <a
@@ -88,7 +80,7 @@ export function AdminResultsPage() {
       </div>
 
       {/* Admin preview banner */}
-      <div className="mt-4 flex items-center gap-2 rounded-md border border-charcoal-200 bg-charcoal-50 px-4 py-2.5 text-sm text-charcoal-600">
+      <div className="mt-4 flex items-center gap-2 rounded-xl border border-charcoal-200 bg-charcoal-50 px-4 py-2.5 text-sm text-charcoal-600">
         <Eye size={16} className="text-charcoal-400" />
         {published ? (
           <span className="inline-flex items-center gap-1.5">
@@ -126,9 +118,9 @@ export function AdminResultsPage() {
 
           <div className="mt-8 space-y-8">
             {data.positions.map((p) => (
-              <section key={p.positionId} className="card p-5">
+              <section key={p.positionId} className="card p-6">
                 <div className="flex items-baseline justify-between">
-                  <h3 className="font-display text-lg font-semibold text-charcoal-900">{p.title}</h3>
+                  <h3 className="display-md text-xl text-charcoal-900">{p.title}</h3>
                   <span className="text-sm text-charcoal-400">{p.totalVotes} votes</span>
                 </div>
                 <div className="mt-4">
@@ -163,7 +155,7 @@ export function AdminResultsPage() {
 
 function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: React.ReactNode }) {
   return (
-    <div className="card p-4">
+    <div className="card p-5">
       <div className="flex items-center gap-2 text-charcoal-400">{icon}</div>
       <p className="mt-2 font-display text-2xl font-bold tabular-nums text-charcoal-900">{value}</p>
       <p className="text-xs text-charcoal-500">{label}</p>

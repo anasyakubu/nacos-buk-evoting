@@ -62,8 +62,8 @@ export function AuditLogsPage() {
     <div>
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h2 className="font-display text-2xl font-bold text-charcoal-900">Audit logs</h2>
-          <p className="mt-1 text-sm text-charcoal-500">
+          <h2 className="display text-[2.5rem] leading-none text-charcoal-900">Audit logs</h2>
+          <p className="mt-3 text-charcoal-600">
             A record of administrative actions taken across the platform.
           </p>
         </div>

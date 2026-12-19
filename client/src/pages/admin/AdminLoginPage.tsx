@@ -52,23 +52,24 @@ export function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-green-800 px-4 py-12">
-      <div className="w-full max-w-md">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-green-950 px-4 py-12">
+      <div className="flag-stripes stripes-in absolute -right-32 top-0 h-full w-[38rem] -skew-x-12 opacity-10" aria-hidden="true" />
+      <div className="fade-up relative w-full max-w-md">
         <div className="text-center">
-          <div className="inline-flex rounded-xl bg-white p-2.5">
+          <div className="inline-flex rounded-full bg-white p-1">
             {/* <BrandMark size={40} /> */}
             <img src={Logo} alt='NACOS BUK' className='w-16' />
           </div>
-          <h1 className="mt-5 font-display text-2xl font-bold text-white">NACOSIECO Portal</h1>
+          <h1 className="display mt-6 text-4xl text-white">Committee portal</h1>
           <p className="mt-1 text-sm text-green-200">
-            Independent Electoral Committee — administrator access
+            Sign in to manage elections, candidates and the voter register.
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit(onSubmit)}
           noValidate
-          className="mt-8 rounded-lg bg-white p-6 shadow-elevated"
+          className="mt-8 rounded-3xl bg-white p-7 shadow-paper"
         >
           <div>
             <label htmlFor="username" className="label">
@@ -115,7 +116,7 @@ export function AdminLoginPage() {
               <LoadingSpinner size={18} className="text-white" />
             ) : (
               <>
-                <LogIn size={18} /> Sign in to portal
+                <LogIn size={18} /> Sign in
               </>
             )}
           </button>

@@ -122,17 +122,19 @@ export function ElectionFormPage({ mode }: { mode: 'create' | 'edit' }) {
 
   return (
     <div>
-      <Link
-        to={isEdit ? `/admin/elections` : '/admin/elections'}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-500 hover:text-charcoal-800"
-      >
-        <ArrowLeft size={16} /> Elections
-      </Link>
+      {!isEdit && (
+        <Link
+          to="/admin/elections"
+          className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-600 hover:text-charcoal-900"
+        >
+          <ArrowLeft size={16} /> Elections
+        </Link>
+      )}
 
-      <h2 className="mt-4 font-display text-2xl font-bold text-charcoal-900">
+      <h2 className="display text-[2.5rem] leading-none text-charcoal-900">
         {isEdit ? 'Edit election' : 'Create election'}
       </h2>
-      <p className="mt-1 text-sm text-charcoal-500">
+      <p className="mt-3 text-charcoal-600">
         {isEdit
           ? 'Update election details, schedule, and settings.'
           : 'Define the election details and voting window.'}
@@ -198,7 +200,7 @@ export function ElectionFormPage({ mode }: { mode: 'create' | 'edit' }) {
         </div>
 
         <div className="card p-6">
-          <h3 className="text-sm font-semibold text-charcoal-800">Settings</h3>
+          <h3 className="text-base font-semibold text-charcoal-900">Settings</h3>
           <div className="mt-4 space-y-4">
             {toggles.map((t) => (
               <label key={t.name} className="flex items-start gap-3">
@@ -216,7 +218,7 @@ export function ElectionFormPage({ mode }: { mode: 'create' | 'edit' }) {
           </div>
 
           {!isEdit && (
-            <div className="mt-5 rounded-md border border-green-600/20 bg-green-50 p-4">
+            <div className="mt-5 rounded-xl border border-green-600/20 bg-green-50 p-4">
               <label className="flex items-start gap-3">
                 <input
                   type="checkbox"

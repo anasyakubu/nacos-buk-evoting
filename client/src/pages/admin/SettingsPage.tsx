@@ -43,13 +43,13 @@ export function SettingsPage() {
   return (
     <div className="max-w-3xl">
       <div>
-        <h2 className="font-display text-2xl font-bold text-charcoal-900">Settings</h2>
-        <p className="mt-1 text-sm text-charcoal-500">Your account and portal preferences.</p>
+        <h2 className="display text-[2.5rem] leading-none text-charcoal-900">Settings</h2>
+        <p className="mt-3 text-charcoal-600">Your account and portal preferences.</p>
       </div>
 
       {/* Profile */}
       <section className="mt-6 card p-6">
-        <h3 className="flex items-center gap-2 text-sm font-semibold text-charcoal-700">
+        <h3 className="flex items-center gap-2 text-base font-semibold text-charcoal-900">
           <User size={17} /> Account
         </h3>
         <div className="mt-4 flex items-center gap-4">
@@ -57,7 +57,7 @@ export function SettingsPage() {
             {isSuper ? <ShieldCheck size={26} /> : <Shield size={26} />}
           </div>
           <div>
-            <p className="font-display text-lg font-semibold text-charcoal-900">
+            <p className="display-md text-xl text-charcoal-900">
               {admin?.fullName || admin?.username}
             </p>
             <p className="text-sm text-charcoal-500">@{admin?.username}</p>
@@ -65,14 +65,14 @@ export function SettingsPage() {
         </div>
 
         <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-md border border-charcoal-200 bg-charcoal-50 p-3">
-            <dt className="text-xs font-medium uppercase tracking-wide text-charcoal-400">Role</dt>
+          <div className="rounded-xl border border-charcoal-200 bg-charcoal-50 p-3">
+            <dt className="text-xs font-medium text-charcoal-400">Role</dt>
             <dd className="mt-1 font-medium text-charcoal-800">
               {isSuper ? 'Super Admin' : 'Election Admin'}
             </dd>
           </div>
-          <div className="rounded-md border border-charcoal-200 bg-charcoal-50 p-3">
-            <dt className="flex items-center gap-1 text-xs font-medium uppercase tracking-wide text-charcoal-400">
+          <div className="rounded-xl border border-charcoal-200 bg-charcoal-50 p-3">
+            <dt className="flex items-center gap-1 text-xs font-medium text-charcoal-400">
               <Clock size={12} /> Last sign in
             </dt>
             <dd className="mt-1 font-medium text-charcoal-800">
@@ -84,7 +84,7 @@ export function SettingsPage() {
 
       {/* Capabilities */}
       <section className="mt-6 card p-6">
-        <h3 className="flex items-center gap-2 text-sm font-semibold text-charcoal-700">
+        <h3 className="flex items-center gap-2 text-base font-semibold text-charcoal-900">
           <KeyRound size={17} /> Your permissions
         </h3>
         <ul className="mt-4 space-y-2">
@@ -98,7 +98,7 @@ export function SettingsPage() {
 
       {/* Security */}
       <section className="mt-6 card p-6">
-        <h3 className="flex items-center gap-2 text-sm font-semibold text-charcoal-700">
+        <h3 className="flex items-center gap-2 text-base font-semibold text-charcoal-900">
           <Lock size={17} /> Security
         </h3>
         <div className="mt-4 space-y-3 text-sm text-charcoal-600">
@@ -112,7 +112,7 @@ export function SettingsPage() {
             Your session is protected with a secure, http-only cookie that cannot be read by scripts.
           </p>
           {!isSuper && (
-            <p className="rounded-md border border-charcoal-200 bg-charcoal-50 p-3 text-xs text-charcoal-500">
+            <p className="rounded-xl border border-charcoal-200 bg-charcoal-50 p-3 text-xs text-charcoal-500">
               To change your password or role, contact a Super Admin.
             </p>
           )}

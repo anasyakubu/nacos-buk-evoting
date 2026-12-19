@@ -39,18 +39,18 @@ export function Modal({ open, onClose, title, children, size = 'md', footer }: M
       aria-modal="true"
       aria-label={title}
     >
-      <div className="absolute inset-0 bg-charcoal-950/50 animate-fade-in" onClick={onClose} />
+      <div className="absolute inset-0 bg-green-950/60 backdrop-blur-sm animate-fade-in" onClick={onClose} />
       <div
         ref={ref}
         tabIndex={-1}
         className={cn(
-          'relative z-10 w-full rounded-lg bg-white shadow-elevated animate-slide-up',
+          'relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-3xl bg-white shadow-paper animate-slide-up',
           sizes[size],
         )}
       >
         {title && (
-          <div className="flex items-center justify-between border-b border-charcoal-200 px-5 py-4">
-            <h2 className="text-base font-semibold text-charcoal-900">{title}</h2>
+          <div className="flex items-center justify-between border-b border-charcoal-200 px-6 py-5">
+            <h2 className="display-md text-lg text-charcoal-900">{title}</h2>
             <button
               onClick={onClose}
               className="rounded p-1 text-charcoal-400 hover:bg-charcoal-100 hover:text-charcoal-700"
@@ -60,9 +60,9 @@ export function Modal({ open, onClose, title, children, size = 'md', footer }: M
             </button>
           </div>
         )}
-        <div className="px-5 py-4">{children}</div>
+        <div className="px-6 py-5">{children}</div>
         {footer && (
-          <div className="flex justify-end gap-3 border-t border-charcoal-200 px-5 py-4">
+          <div className="flex justify-end gap-3 border-t border-charcoal-200 px-6 py-5">
             {footer}
           </div>
         )}
@@ -104,7 +104,7 @@ export function ConfirmDialog({
           </div>
         )}
         <div>
-          <h2 className="text-base font-semibold text-charcoal-900">{title}</h2>
+          <h2 className="display-md text-lg text-charcoal-900">{title}</h2>
           <div className="mt-1 text-sm text-charcoal-600">{message}</div>
         </div>
       </div>

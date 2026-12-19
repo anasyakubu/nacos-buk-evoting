@@ -40,7 +40,7 @@ export function CandidateProfilePage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10">
+    <div className="mx-auto max-w-5xl px-4 py-12">
       <Link
         to={`/elections/${slug}`}
         className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-500 hover:text-charcoal-800"
@@ -48,14 +48,14 @@ export function CandidateProfilePage() {
         <ArrowLeft size={16} /> {data.election.title}
       </Link>
 
-      <div className="mt-6 grid gap-8 md:grid-cols-[240px_1fr]">
+      <div className="mt-8 grid gap-10 md:grid-cols-[300px_1fr]">
         <div>
-          <div className="aspect-square overflow-hidden rounded-lg border border-charcoal-200 bg-charcoal-100">
+          <div className="fade-up aspect-[4/4.4] overflow-hidden rounded-3xl border border-charcoal-200 bg-green-50">
             {candidate.imageUrl ? (
               <img src={candidate.imageUrl} alt={candidate.fullName} className="h-full w-full object-cover" />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-green-600">
-                <span className="font-display text-5xl font-bold text-white">
+              <div className="hatch flex h-full w-full items-end p-5">
+                <span className="display text-8xl text-green-700">
                   {initials(candidate.fullName)}
                 </span>
               </div>
@@ -64,12 +64,12 @@ export function CandidateProfilePage() {
         </div>
 
         <div>
-          <h1 className="font-display text-3xl font-bold text-charcoal-900">{candidate.fullName}</h1>
+          <h1 className="display fade-up text-5xl text-charcoal-900">{candidate.fullName}</h1>
           {position && (
             <p className="mt-1 text-base font-medium text-green-700">Running for {position.title}</p>
           )}
           {candidate.campaignSlogan && (
-            <p className="mt-2 text-lg italic text-gold-700">“{candidate.campaignSlogan}”</p>
+            <p className="mt-3 text-xl italic text-ink-600">“{candidate.campaignSlogan}”</p>
           )}
 
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-charcoal-600">
@@ -86,8 +86,8 @@ export function CandidateProfilePage() {
           </div>
 
           {candidate.bio && (
-            <section className="mt-6">
-              <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-charcoal-900">
+            <section className="mt-10">
+              <h2 className="display-md flex items-center gap-2 border-b-2 border-charcoal-900 pb-2 text-xl text-charcoal-900">
                 <User size={18} /> About
               </h2>
               <p className="mt-2 whitespace-pre-line text-charcoal-600">{candidate.bio}</p>
@@ -95,11 +95,11 @@ export function CandidateProfilePage() {
           )}
 
           {candidate.manifesto && (
-            <section className="mt-6">
-              <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-charcoal-900">
+            <section className="mt-10">
+              <h2 className="display-md flex items-center gap-2 border-b-2 border-charcoal-900 pb-2 text-xl text-charcoal-900">
                 <ScrollText size={18} /> Manifesto
               </h2>
-              <p className="mt-2 whitespace-pre-line leading-relaxed text-charcoal-600">
+              <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-charcoal-700">
                 {candidate.manifesto}
               </p>
             </section>

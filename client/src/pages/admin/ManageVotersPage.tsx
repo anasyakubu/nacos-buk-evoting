@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, Users, Search, CheckCircle2, XCircle, UserCheck, ShieldCheck } from 'lucide-react';
+import { Users, Search, CheckCircle2, XCircle, UserCheck, ShieldCheck } from 'lucide-react';
 import { adminApi, qk } from '@/services/queries';
 import { useToast } from '@/store/ToastContext';
 import { DataTable, Column } from '@/components/ui/DataTable';
@@ -82,7 +82,7 @@ export function ManageVotersPage() {
             <UserCheck size={14} /> Registered
           </span>
         ) : (
-          <span className="text-xs text-charcoal-400">Not registered</span>
+          <span className="text-xs text-charcoal-500">Not registered</span>
         ),
     },
     {
@@ -118,16 +118,9 @@ export function ManageVotersPage() {
 
   return (
     <div>
-      <Link
-        to="/admin/elections"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-500 hover:text-charcoal-800"
-      >
-        <ArrowLeft size={16} /> Elections
-      </Link>
-
       <div className="mt-4">
-        <h2 className="font-display text-2xl font-bold text-charcoal-900">Voter register</h2>
-        <p className="mt-1 text-sm text-charcoal-500">
+        <h2 className="display text-[2.5rem] leading-none text-charcoal-900">Voter register</h2>
+        <p className="mt-3 text-charcoal-600">
           {election?.election.title} · faculty students eligible to register and vote.
         </p>
       </div>
@@ -191,7 +184,7 @@ export function ManageVotersPage() {
 
 function StatCard({ icon, label, value }: { icon: React.ReactNode; label: string; value?: number }) {
   return (
-    <div className="card p-4">
+    <div className="card p-5">
       <div className="flex items-center gap-2 text-charcoal-400">{icon}</div>
       <p className="mt-2 font-display text-2xl font-bold tabular-nums text-charcoal-900">
         {value ?? '—'}

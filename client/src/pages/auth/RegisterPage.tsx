@@ -17,8 +17,7 @@ import { api, ApiError } from '@/lib/api';
 import { useAuth } from '@/store/AuthContext';
 import { useToast } from '@/store/ToastContext';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
-import { BrandWordmark } from '@/components/Brand';
-import Logo from "@/assets/nacos-logo.png"
+import { AuthShell } from '@/components/AuthShell';
 
 const verifySchema = z.object({
   registrationNumber: z.string().min(4, 'Enter your registration number'),
@@ -53,26 +52,32 @@ export function RegisterPage() {
   const navigate = useNavigate();
 
   return (
-    <div className="mx-auto max-w-md px-4 py-12">
-      <div className="text-center">
-        <div className="flex justify-center">
-          {/* <BrandWordmark size={44} /> */}
-          <img src={Logo} alt='NACOS BUK' className='w-16' />
-        </div>
-        <h1 className="mt-6 font-display text-2xl font-bold text-charcoal-900">Register to vote</h1>
-        <p className="mt-1 text-sm text-charcoal-500">
-          Verify your identity with your Faculty of Computing registration number.
-        </p>
-      </div>
-
+    <AuthShell
+      title="Register to vote"
+      intro="Confirm you are on the Faculty of Computing register, then set a password."
+      panelTitle="Two minutes, once"
+      panelPoints={[
+        'Enter your registration number. We check it against the faculty register.',
+        'Confirm your details and choose a password.',
+        'Sign in on election day and your ballot is ready.',
+      ]}
+      footer={
+        <>
+          Already registered?{' '}
+          <Link to="/login" className="font-semibold text-charcoal-900 underline-offset-4 hover:underline">
+            Sign in
+          </Link>
+        </>
+      }
+    >
       {/* Stepper */}
-      <ol className="mt-8 flex items-center justify-center gap-2 text-xs font-medium">
+      <ol className="flex items-center gap-2 text-xs font-medium">
         <Step active={!verified} done={!!verified} label="Verify" n={1} />
         <span className="h-px w-8 bg-charcoal-200" />
         <Step active={!!verified} done={false} label="Create account" n={2} />
       </ol>
 
-      <div className="mt-6 card p-6">
+      <div className="mt-6 rounded-3xl border border-charcoal-200 bg-white p-6 sm:p-7">
         {!verified ? (
           <VerifyStep onVerified={setVerified} />
         ) : (
@@ -88,13 +93,7 @@ export function RegisterPage() {
         )}
       </div>
 
-      <p className="mt-6 text-center text-sm text-charcoal-500">
-        Already registered?{' '}
-        <Link to="/login" className="font-medium text-green-700 hover:text-green-800">
-          Sign in
-        </Link>
-      </p>
-    </div>
+    </AuthShell>
   );
 }
 

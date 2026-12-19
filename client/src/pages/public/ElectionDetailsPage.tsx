@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeft, Vote, BarChart3, Info, Users, CalendarClock } from 'lucide-react';
+import { BarChart3, Info, Users, CalendarClock, Share2 } from 'lucide-react';
 import { publicApi, qk } from '@/services/queries';
 import { FullPageSpinner } from '@/components/ui/LoadingSpinner';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -9,11 +9,15 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 import { CandidateCard } from '@/components/CandidateCard';
 import { CandidateProfileModal } from '@/components/CandidateProfileModal';
 import { CountdownTimer } from '@/components/CountdownTimer';
-import { ELECTION_STATUS_META, formatDateTime, positionId } from '@/lib/utils';
+import { PageHeader } from '@/components/PageHeader';
+import { Reveal } from '@/components/Reveal';
+import { useToast } from '@/store/ToastContext';
+import { ELECTION_STATUS_META, formatDateTime, positionId, cn } from '@/lib/utils';
 import type { Candidate, Position } from '@/types';
 
 export function ElectionDetailsPage() {
   const { slug = '' } = useParams();
+  const toast = useToast();
   const [selected, setSelected] = useState<{ candidate: Candidate; positionTitle: string } | null>(
     null,
   );
@@ -38,11 +42,11 @@ export function ElectionDetailsPage() {
   if (isLoading) return <FullPageSpinner />;
   if (isError || !data) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16">
+      <div className="mx-auto max-w-3xl px-4 py-20">
         <EmptyState
           icon={Info}
           title="Election not found"
-          description="This election may have been removed or is not publicly available."
+          description="This election may have been removed or is not public yet. Check the elections list for the correct link."
           action={
             <Link to="/elections" className="btn-secondary">
               Back to elections
@@ -59,103 +63,135 @@ export function ElectionDetailsPage() {
   const votingOpen = election.votingOpen ?? status === 'active';
   const showResults = election.finalResultsPublished || election.liveResultsEnabled;
 
+  const share = async () => {
+    const url = window.location.href;
+    try {
+      if (navigator.share) await navigator.share({ title: election.title, url });
+      else {
+        await navigator.clipboard.writeText(url);
+        toast.success('Link copied');
+      }
+    } catch {
+      /* user cancelled share */
+    }
+  };
+
   return (
     <div>
-      <section className="border-b border-charcoal-200 bg-white">
-        <div className="mx-auto max-w-5xl px-4 py-8">
-          <Link
-            to="/elections"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-500 hover:text-charcoal-800"
-          >
-            <ArrowLeft size={16} /> All elections
-          </Link>
-
-          <div className="mt-4 flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-            <div className="min-w-0">
-              <div className="flex items-center gap-3">
-                <StatusBadge label={meta.label} tone={meta.tone} />
-              </div>
-              <h1 className="mt-3 font-display text-3xl font-bold text-charcoal-900">
-                {election.title}
-              </h1>
-              {election.description && (
-                <p className="mt-2 max-w-2xl text-charcoal-600">{election.description}</p>
-              )}
-              <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-charcoal-600">
-                <div className="flex items-center gap-2">
-                  <CalendarClock size={16} className="text-charcoal-400" />
-                  <dd>
-                    {formatDateTime(election.startDateTime)} — {formatDateTime(election.endDateTime)}
-                  </dd>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Users size={16} className="text-charcoal-400" />
-                  <dd>{data.positions.length} positions · {data.candidates.length} candidates</dd>
-                </div>
-              </dl>
-
-              <div className="mt-6 flex flex-wrap gap-3">
-                {votingOpen && (
-                  <Link to={`/vote/${election.slug}`} className="btn-primary">
-                    <Vote size={18} /> Vote now
-                  </Link>
-                )}
-                {showResults && (
-                  <Link to={`/elections/${election.slug}/results`} className="btn-secondary">
-                    <BarChart3 size={18} /> View results
-                  </Link>
-                )}
-              </div>
+      <PageHeader
+        tone="forest"
+        back={{ to: '/elections', label: 'All elections' }}
+        title={election.title}
+        intro={election.description}
+        aside={
+          status === 'active' ? (
+            <div className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/15">
+              <CountdownTimer tone="dark" target={election.endDateTime} label="Voting closes in" />
             </div>
+          ) : status === 'scheduled' ? (
+            <div className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/15">
+              <CountdownTimer tone="dark" target={election.startDateTime} label="Voting opens in" />
+            </div>
+          ) : undefined
+        }
+      >
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-green-100">
+          <span className="rounded-full bg-white px-1 py-0.5">
+            <StatusBadge label={meta.label} tone={meta.tone} />
+          </span>
+          <span className="flex items-center gap-2">
+            <CalendarClock size={16} className="text-green-300" />
+            {formatDateTime(election.startDateTime)} to {formatDateTime(election.endDateTime)}
+          </span>
+          <span className="flex items-center gap-2">
+            <Users size={16} className="text-green-300" />
+            {data.positions.length} offices, {data.candidates.length} candidates
+          </span>
+        </div>
+        <div className="mt-7 flex flex-wrap gap-3">
+          {votingOpen && (
+            <Link to={`/vote/${election.slug}`} className="btn bg-white px-6 py-3 text-green-950 hover:bg-green-100">
+              Open my ballot
+            </Link>
+          )}
+          {showResults && (
+            <Link
+              to={`/elections/${election.slug}/results`}
+              className="btn border border-white/40 px-6 py-3 text-white hover:bg-white/10"
+            >
+              <BarChart3 size={18} /> {election.finalResultsPublished ? 'Final results' : 'Live results'}
+            </Link>
+          )}
+          <button onClick={share} className="btn px-4 py-3 text-green-100 hover:bg-white/10">
+            <Share2 size={17} /> Share
+          </button>
+        </div>
+      </PageHeader>
 
-            {status === 'active' && (
-              <div className="shrink-0 rounded-lg border border-charcoal-200 bg-charcoal-50 p-4">
-                <CountdownTimer target={election.endDateTime} label="Voting closes in" />
+      <div className="mx-auto max-w-7xl px-4 py-14">
+        <div className="grid gap-12 lg:grid-cols-[220px_1fr]">
+          {/* Office index */}
+          {grouped.length > 0 && (
+            <nav className="hidden lg:block" aria-label="Offices on this ballot">
+              <div className="sticky top-28">
+                <p className="text-sm font-semibold text-charcoal-900">Offices</p>
+                <ol className="mt-4 space-y-1 border-l border-charcoal-200">
+                  {grouped.map(({ position, candidates }) => (
+                    <li key={position.id}>
+                      <a
+                        href={`#office-${position.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          document
+                            .getElementById(`office-${position.id}`)
+                            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }}
+                        className="-ml-px flex items-center justify-between border-l-2 border-transparent py-1.5 pl-4 text-sm text-charcoal-600 hover:border-green-600 hover:text-charcoal-900"
+                      >
+                        {position.title}
+                        <span className="text-xs text-charcoal-400">{candidates.length}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </nav>
+          )}
+
+          <div className={cn(grouped.length === 0 && 'lg:col-span-2')}>
+            {election.instructions && (
+              <div className="mb-12 flex gap-4 rounded-2xl border border-green-600/25 bg-green-50 p-5">
+                <Info size={20} className="mt-0.5 shrink-0 text-green-700" />
+                <div>
+                  <h2 className="font-semibold text-green-900">How to vote in this election</h2>
+                  <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-green-800">
+                    {election.instructions}
+                  </p>
+                </div>
               </div>
             )}
-            {status === 'scheduled' && (
-              <div className="shrink-0 rounded-lg border border-charcoal-200 bg-charcoal-50 p-4">
-                <CountdownTimer target={election.startDateTime} label="Voting opens in" />
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
 
-      {election.instructions && (
-        <div className="mx-auto max-w-5xl px-4 pt-8">
-          <div className="flex gap-3 rounded-lg border border-green-600/20 bg-green-50 p-4">
-            <Info size={20} className="mt-0.5 shrink-0 text-green-700" />
-            <div>
-              <h2 className="text-sm font-semibold text-green-900">Voting instructions</h2>
-              <p className="mt-1 whitespace-pre-line text-sm text-green-800">
-                {election.instructions}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <section className="mx-auto max-w-5xl px-4 py-8">
-        <h2 className="font-display text-2xl font-bold text-charcoal-900">Candidates</h2>
-
-        {grouped.length === 0 ? (
-          <div className="mt-6">
-            <EmptyState icon={Users} title="No candidates yet" description="Candidates will appear here once approved." />
-          </div>
-        ) : (
-          <div className="mt-6 space-y-10">
-            {grouped.map(({ position, candidates }) => (
-              <PositionSection
-                key={position.id}
-                position={position}
-                candidates={candidates}
-                onView={(c) => setSelected({ candidate: c, positionTitle: position.title })}
+            {grouped.length === 0 ? (
+              <EmptyState
+                icon={Users}
+                title="Candidates not announced"
+                description="Candidates appear here after the committee finishes screening."
               />
-            ))}
+            ) : (
+              <div className="space-y-16">
+                {grouped.map(({ position, candidates }) => (
+                  <PositionSection
+                    key={position.id}
+                    position={position}
+                    candidates={candidates}
+                    onView={(c) => setSelected({ candidate: c, positionTitle: position.title })}
+                  />
+                ))}
+              </div>
+            )}
           </div>
-        )}
-      </section>
+        </div>
+      </div>
 
       <CandidateProfileModal
         open={!!selected}
@@ -177,33 +213,38 @@ function PositionSection({
   onView: (c: Candidate) => void;
 }) {
   return (
-    <div>
-      <div className="flex items-baseline justify-between border-b border-charcoal-200 pb-2">
-        <h3 className="font-display text-lg font-semibold text-charcoal-900">{position.title}</h3>
-        <span className="text-sm text-charcoal-400">{candidates.length} contesting</span>
-      </div>
-      {position.description && (
-        <p className="mt-2 text-sm text-charcoal-500">{position.description}</p>
-      )}
+    <section id={`office-${position.id}`} className="scroll-mt-28">
+      <Reveal>
+        <div className="flex items-baseline justify-between gap-4 border-b-2 border-charcoal-900 pb-3">
+          <h2 className="display-md text-2xl text-charcoal-900 sm:text-3xl">{position.title}</h2>
+          <span className="shrink-0 text-sm text-charcoal-500">
+            {candidates.length} {candidates.length === 1 ? 'candidate' : 'candidates'}
+          </span>
+        </div>
+        {position.description && (
+          <p className="mt-3 max-w-2xl text-charcoal-600">{position.description}</p>
+        )}
+      </Reveal>
       {candidates.length === 0 ? (
-        <p className="mt-4 rounded-md border border-dashed border-charcoal-300 bg-white px-4 py-6 text-center text-sm text-charcoal-400">
-          No approved candidates for this position yet.
+        <p className="mt-6 rounded-2xl border border-dashed border-charcoal-300 bg-white px-4 py-8 text-center text-sm text-charcoal-500">
+          No approved candidates for this office yet.
         </p>
       ) : (
-        <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {candidates.map((c) => (
-            <CandidateCard
-              key={c.id}
-              fullName={c.fullName}
-              department={c.department}
-              level={c.level}
-              campaignSlogan={c.campaignSlogan}
-              imageUrl={c.imageUrl}
-              onViewProfile={() => onView(c)}
-            />
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {candidates.map((c, i) => (
+            <Reveal key={c.id} delay={i * 90}>
+              <CandidateCard
+                fullName={c.fullName}
+                department={c.department}
+                level={c.level}
+                campaignSlogan={c.campaignSlogan}
+                imageUrl={c.imageUrl}
+                onViewProfile={() => onView(c)}
+              />
+            </Reveal>
           ))}
         </div>
       )}
-    </div>
+    </section>
   );
 }

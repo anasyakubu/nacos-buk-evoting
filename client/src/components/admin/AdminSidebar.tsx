@@ -9,7 +9,6 @@ import {
   Settings,
   X,
 } from 'lucide-react';
-import { BrandMark } from '@/components/Brand';
 import { useAuth } from '@/store/AuthContext';
 import { cn } from '@/lib/utils';
 import Logo from "@/assets/nacos-logo.png"
@@ -29,9 +28,9 @@ export function AdminSidebar({ open, onClose }: { open: boolean; onClose: () => 
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
-      'flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
+      'flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium transition-colors duration-200',
       isActive
-        ? 'bg-white/10 text-white'
+        ? 'bg-white text-green-950'
         : 'text-green-100/80 hover:bg-white/5 hover:text-white',
     );
 
@@ -42,18 +41,18 @@ export function AdminSidebar({ open, onClose }: { open: boolean; onClose: () => 
       )}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-green-800 transition-transform lg:static lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-40 flex w-64 flex-col overflow-hidden bg-green-950 transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0',
           open ? 'translate-x-0' : '-translate-x-full',
         )}
       >
         <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
           <div className="flex items-center gap-2.5">
-            <div className="rounded-md bg-white p-1">
+            <div className="rounded-full bg-white p-0.5">
               {/* <BrandMark size={26} /> */}
-              <img src={Logo} alt='NACOS BUK' className='w-16' />
+              <img src={Logo} alt='NACOS BUK' className='h-9 w-9' />
             </div>
             <div className="leading-tight">
-              <p className="font-display text-sm font-bold text-white">NACOSIECO</p>
+              <p className="display-md text-sm text-white">NACOSIECO</p>
               <p className="text-[10px] text-green-200">Election Committee</p>
             </div>
           </div>
@@ -73,11 +72,12 @@ export function AdminSidebar({ open, onClose }: { open: boolean; onClose: () => 
             ))}
         </nav>
 
-        <div className="border-t border-white/10 p-4">
+        <div className="flag-stripes h-1.5 w-full opacity-60" aria-hidden="true" />
+        <div className="p-4">
           <p className="text-xs text-green-200">
             Signed in as <span className="font-medium text-white">{admin?.username}</span>
           </p>
-          <p className="mt-0.5 text-[11px] uppercase tracking-wide text-green-300">
+          <p className="mt-0.5 text-xs text-green-300">
             {isSuper ? 'Super Admin' : 'Election Admin'}
           </p>
         </div>

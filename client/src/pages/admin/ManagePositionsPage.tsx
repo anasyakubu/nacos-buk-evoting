@@ -5,7 +5,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
-  ArrowLeft,
   Plus,
   ListChecks,
   Pencil,
@@ -75,17 +74,10 @@ export function ManagePositionsPage() {
 
   return (
     <div>
-      <Link
-        to="/admin/elections"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-500 hover:text-charcoal-800"
-      >
-        <ArrowLeft size={16} /> Elections
-      </Link>
-
       <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h2 className="font-display text-2xl font-bold text-charcoal-900">Positions</h2>
-          <p className="mt-1 text-sm text-charcoal-500">
+          <h2 className="display text-[2.5rem] leading-none text-charcoal-900">Positions</h2>
+          <p className="mt-3 text-charcoal-600">
             {election?.election.title} · define the positions being contested.
           </p>
         </div>
@@ -103,7 +95,7 @@ export function ManagePositionsPage() {
 
       <div className="mt-6">
         {isLoading ? (
-          <div className="card p-4">
+          <div className="card p-5">
             <SkeletonRows rows={5} />
           </div>
         ) : list.length === 0 ? (
@@ -123,7 +115,7 @@ export function ManagePositionsPage() {
               .slice()
               .sort((a, b) => a.displayOrder - b.displayOrder)
               .map((p) => (
-                <div key={p.id} className="card flex items-center justify-between p-4">
+                <div key={p.id} className="card flex items-center justify-between p-5 transition-colors hover:border-charcoal-400">
                   <div className="flex items-center gap-3">
                     <GripVertical size={18} className="text-charcoal-300" />
                     <div>

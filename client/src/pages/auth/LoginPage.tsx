@@ -8,8 +8,7 @@ import { ApiError } from '@/lib/api';
 import { useAuth } from '@/store/AuthContext';
 import { useToast } from '@/store/ToastContext';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
-import { BrandWordmark } from '@/components/Brand';
-import Logo from "@/assets/nacos-logo.png"
+import { AuthShell } from '@/components/AuthShell';
 
 const schema = z.object({
   identifier: z.string().min(3, 'Enter your registration number or email'),
@@ -48,17 +47,25 @@ export function LoginPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md px-4 py-12">
-      <div className="text-center">
-        <div className="flex justify-center">
-          {/* <BrandWordmark size={44} /> */}
-          <img src={Logo} alt='NACOS BUK' className='w-16' />
-        </div>
-        <h1 className="mt-6 font-display text-2xl font-bold text-charcoal-900">Voter sign in</h1>
-        <p className="mt-1 text-sm text-charcoal-500">Access your ballot and voting history.</p>
-      </div>
-
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-8 card p-6">
+    <AuthShell
+      title="Voter sign in"
+      intro="Use the registration number or email you registered with."
+      panelTitle="Your ballot is waiting"
+      panelPoints={[
+        'Open elections show a ballot with every office and candidate.',
+        'Review your choices before you submit. Submitting is final.',
+        'Keep the receipt code you get afterwards.',
+      ]}
+      footer={
+        <>
+          Not registered yet?{' '}
+          <Link to="/register" className="font-semibold text-charcoal-900 underline-offset-4 hover:underline">
+            Register to vote
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="rounded-3xl border border-charcoal-200 bg-white p-6 sm:p-7">
         <div>
           <label htmlFor="identifier" className="label">
             Registration number or email
@@ -115,12 +122,6 @@ export function LoginPage() {
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-charcoal-500">
-        Not registered yet?{' '}
-        <Link to="/register" className="font-medium text-green-700 hover:text-green-800">
-          Register to vote
-        </Link>
-      </p>
-    </div>
+    </AuthShell>
   );
 }

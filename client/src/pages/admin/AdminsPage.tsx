@@ -134,8 +134,8 @@ export function AdminsPage() {
     <div>
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h2 className="font-display text-2xl font-bold text-charcoal-900">Administrators</h2>
-          <p className="mt-1 text-sm text-charcoal-500">
+          <h2 className="display text-[2.5rem] leading-none text-charcoal-900">Administrators</h2>
+          <p className="mt-3 text-charcoal-600">
             Manage who can access the committee portal and what they can do.
           </p>
         </div>
@@ -144,7 +144,7 @@ export function AdminsPage() {
         </button>
       </div>
 
-      <div className="mt-6 flex gap-3 rounded-lg border border-gold-500/30 bg-gold-50 p-4 text-sm text-gold-800">
+      <div className="mt-6 flex gap-3 rounded-2xl border border-gold-500/30 bg-gold-50 p-4 text-sm text-gold-800">
         <UserCog size={18} className="mt-0.5 shrink-0" />
         <p>
           Super Admins have full control including managing administrators and importing students.

@@ -26,18 +26,18 @@ export function AdminTopbar({ onMenu, title }: { onMenu: () => void; title: stri
   };
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-charcoal-200 bg-white px-4">
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-charcoal-200 bg-white/90 px-4 backdrop-blur-md sm:px-6">
       <div className="flex items-center gap-3">
         <button className="rounded-md p-2 text-charcoal-600 hover:bg-charcoal-100 lg:hidden" onClick={onMenu} aria-label="Open menu">
           <Menu size={20} />
         </button>
-        <h1 className="font-display text-lg font-semibold text-charcoal-900">{title}</h1>
+        <h1 className="display-md text-xl text-charcoal-900">{title}</h1>
       </div>
 
       <div className="relative" ref={ref}>
         <button
           onClick={() => setOpen((v) => !v)}
-          className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-charcoal-100"
+          className="flex items-center gap-2 rounded-full border border-charcoal-200 py-1 pl-1 pr-3 text-sm hover:border-charcoal-900"
           aria-haspopup="menu"
           aria-expanded={open}
         >
@@ -47,7 +47,7 @@ export function AdminTopbar({ onMenu, title }: { onMenu: () => void; title: stri
         </button>
 
         {open && (
-          <div className="absolute right-0 mt-2 w-52 rounded-md border border-charcoal-200 bg-white py-1 shadow-elevated" role="menu">
+          <div className="absolute right-0 mt-2 w-56 animate-slide-up overflow-hidden rounded-2xl border border-charcoal-200 bg-white py-1 shadow-elevated" role="menu">
             <div className="border-b border-charcoal-100 px-3 py-2">
               <p className="text-sm font-medium text-charcoal-900">{admin?.fullName || admin?.username}</p>
               <p className="text-xs capitalize text-charcoal-500">

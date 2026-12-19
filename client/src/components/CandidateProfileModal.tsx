@@ -23,8 +23,8 @@ export function CandidateProfileModal({
             {candidate.imageUrl ? (
               <img src={candidate.imageUrl} alt={candidate.fullName} className="h-full w-full object-cover" />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-green-600">
-                <span className="font-display text-4xl font-bold text-white">
+              <div className="flex h-full w-full items-center justify-center bg-green-50 hatch">
+                <span className="display text-5xl text-green-700">
                   {initials(candidate.fullName)}
                 </span>
               </div>
@@ -38,7 +38,7 @@ export function CandidateProfileModal({
             <p className="text-sm font-medium text-green-700">Running for {positionTitle}</p>
           )}
           {candidate.campaignSlogan && (
-            <p className="mt-1 text-sm italic text-gold-700">“{candidate.campaignSlogan}”</p>
+            <p className="mt-1 text-sm italic text-ink-600">“{candidate.campaignSlogan}”</p>
           )}
 
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-charcoal-600">
